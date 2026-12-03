@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#164b32">
+  <title>Controlando o Capitalismo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Página inicial">
+        <span class="brand-mark">R$</span>
+        <span><strong>Controlando</strong><small>o capitalismo</small></span>
+      </a>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Visão geral</a>
+      <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span> Movimentações</a>
+      <div class="sidebar-note">
+        <span class="note-icon">✳</span>
+        <strong>Seu dinheiro, suas regras.</strong>
+        <p>Pequenos registros. Decisões melhores.</p>
+      </div>
+      <button class="secondary-button" id="cloudBtn" hidden>Conta online</button><div class="sidebar-footer">PROJETO ACADÊMICO · 2026</div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CONTROLE FINANCEIRO PESSOAL</p>
+          <h1>Visão geral</h1>
+          <p class="subheading">Acompanhe suas entradas e saídas em um só lugar.</p>
+        </div>
+        <div class="top-actions"><button class="secondary-button" id="themeBtn" aria-pressed="false">☾ Tema escuro</button><button class="primary-button" id="newTransactionBtn"><span>＋</span> Nova movimentação</button></div>
+      </header>
+
+      <section class="period-panel" aria-label="Panorama financeiro">
+        <div><p class="eyebrow">PANORAMA FINANCEIRO</p><h2>Seu dinheiro no tempo</h2><p id="periodLabel" class="panel-description"></p></div>
+        <div class="period-controls"><label>Período<select id="periodMode"><option value="all">Todo o histórico</option><option value="day">Diário</option><option value="week">Semanal</option><option value="month">Mensal</option><option value="year">Anual</option></select></label><label id="dateWrap" hidden>Data de referência<input id="periodDate" type="date"></label><label id="monthWrap" hidden>Mês<input id="periodMonth" type="month"></label><label id="yearWrap" hidden>Ano<input id="periodYear" type="number" min="1900" max="9999" step="1"></label></div>
+      </section>
+      <section class="summary-grid" aria-label="Resumo financeiro">
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Saldo do período</span><span class="card-symbol">R$</span></div>
+          <strong class="metric" id="balanceValue">R$ 0,00</strong>
+          <span class="metric-caption">Receitas menos despesas</span>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Receitas</span><span class="card-symbol income-symbol">↗</span></div>
+          <strong class="metric" id="incomeValue">R$ 0,00</strong>
+          <span class="metric-caption">Entradas no período selecionado</span>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Despesas</span><span class="card-symbol expense-symbol">↘</span></div>
+          <strong class="metric" id="expenseValue">R$ 0,00</strong>
+          <span class="metric-caption">Saídas no período selecionado</span>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Gráficos financeiros">
+        <article class="content-panel chart-panel"><div class="chart-heading"><div><p class="eyebrow">FLUXO DE CAIXA</p><h2>Entradas e saídas</h2></div><label class="chart-select">Exibir<select id="chartSeries"><option value="both">Receitas e despesas</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="balance">Saldo</option></select></label></div><div id="flowLegend" class="flow-legend"></div><div id="flowChart" class="flow-chart"></div><p class="chart-hint" id="flowDetail" aria-live="polite">Selecione uma barra para ver o valor.</p></article>
+        <article class="content-panel chart-panel"><div class="chart-heading"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h2>Por categoria</h2></div><label class="chart-select">Exibir<select id="categorySeries"><option value="expense">Despesas</option><option value="income">Receitas</option></select></label></div><div id="categoryChart" class="category-chart"></div><div id="categoryLegend" class="category-legend"></div><p class="chart-hint" id="categoryDetail" aria-live="polite">Selecione uma categoria para detalhar.</p></article>
+      </section>
+      <section class="insight-panel"><div><p class="eyebrow">LEITURA RÁPIDA</p><strong id="insightText">Registre movimentações para acompanhar seu dinheiro.</strong></div><button class="secondary-button" id="demoBtn">Carregar dados de exemplo</button></section>
+      <section class="content-panel" id="transactions">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">ACOMPANHAMENTO</p>
+            <h2>Movimentações financeiras</h2>
+            <p class="panel-description">Consulte, edite ou remova seus lançamentos.</p>
+          </div>
+          <div class="table-controls"><label class="filter-wrap">
+            <span class="sr-only">Filtrar movimentações</span>
+            <select id="typeFilter">
+              <option value="all">Todas</option>
+              <option value="income">Receitas</option>
+              <option value="expense">Despesas</option>
+            </select>
+          </label><input id="searchFilter" type="search" placeholder="Buscar descrição ou categoria" aria-label="Buscar movimentações"><button class="secondary-button" id="exportBtn">Exportar período CSV</button></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>DATA</th><th>TIPO</th><th class="align-right">VALOR</th><th class="actions-heading">AÇÕES</th></tr>
+            </thead>
+            <tbody id="transactionList"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">＋</div>
+            <strong>Nenhuma movimentação por aqui</strong>
+            <p>Adicione sua primeira receita ou despesa para começar.</p>
+            <button class="text-button" id="emptyAddBtn">Adicionar movimentação</button>
+          </div>
+        </div>
+        <div class="panel-footer"><span id="transactionCount">0 movimentações</span><span id="storageStatus">Modo local · dados neste navegador</span></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>Controlando o Capitalismo</span>
+        <span>Organização financeira sem complicação.</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-header">
+        <div><p class="eyebrow">NOVO REGISTRO</p><h2 id="dialogTitle">Adicionar movimentação</h2></div>
+        <button type="button" class="close-button" id="closeDialogBtn" aria-label="Fechar">×</button>
+      </div>
+      <input type="hidden" id="transactionId">
+      <div class="form-field">
+        <label for="description">Descrição</label>
+        <input id="description" name="description" maxlength="60" placeholder="Ex.: Conta de internet" required>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="amount">Valor (R$)</label>
+          <input id="amount" name="amount" type="number" min="0.01" max="999999999" step="0.01" placeholder="0,00" required>
+        </div>
+        <div class="form-field">
+          <label for="date">Data</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="type">Tipo</label>
+          <select id="type" name="type">
+            <option value="expense">Despesa</option>
+            <option value="income">Receita</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="category">Categoria</label>
+          <select id="category" name="category">
+            <option>Alimentação</option><option>Moradia</option><option>Transporte</option>
+            <option>Saúde</option><option>Educação</option><option>Lazer</option>
+            <option>Salário</option><option>Freelance</option><option>Outros</option>
+          </select>
+        </div>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" id="cancelBtn">Cancelar</button>
+        <button type="submit" class="primary-button">Salvar movimentação</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="cloudDialog"><form id="cloudForm"><div class="dialog-header"><div><p class="eyebrow">SUPABASE</p><h2>Entrar na conta online</h2></div><button type="button" id="cloudClose" class="close-button" aria-label="Fechar">×</button></div><p class="panel-description">Os dados locais e online são separados. Entre com o usuário criado no Supabase.</p><div class="form-field"><label for="cloudEmail">E-mail</label><input type="email" id="cloudEmail" autocomplete="username" required></div><div class="form-field"><label for="cloudPassword">Senha</label><input type="password" id="cloudPassword" autocomplete="current-password" required></div><p id="cloudError" class="form-error" role="alert"></p><button class="primary-button" type="submit">Entrar</button></form></dialog><script src="config.js"></script><script src="panorama.js"></script><script src="app.js"></script>
+</body>
+</html>
